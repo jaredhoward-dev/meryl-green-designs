@@ -353,9 +353,13 @@ ends up encrypted with the wrong key.
   defence-in-depth only — `main` is sealed by GitHub branch protection,
   which is the real gate,
   hard resets, `terraform apply/destroy`, `gh secret set`,
-  `gh release delete`, `gh workflow run`, and the studio deploy
-  variants. Operators using Claude Code in the project inherit the
-  deny-list automatically. `gh release create` is allowed: publishing a
+  `gh release delete`, `gh workflow run` for the frontend and backend
+  deploys (by file name, by workflow name, or with a flag first), and the
+  local studio deploy variants. Operators using Claude Code in the
+  project inherit the deny-list automatically. The one dispatch Claude
+  may start is `gh workflow run deploy-studio.yml --ref main`, so a
+  Studio-only change can go live without a release; like every deploy
+  job, it still waits on the `production` environment approval. `gh release create` is allowed: publishing a
   release only starts the deploy workflows, and every deploy job still
   waits on the `production` environment's required-reviewer approval,
   which is the real gate for shipping.
