@@ -77,7 +77,8 @@ traffic. Most are external, and each is documented with exact steps in
             Shipped nationwide." (confirmed by Meryl 2026-05-13). A
             specific town would be friendlier but is not blocking.
 - [ ] Meryl populates the shop with real products via Sanity Studio
-- [ ] Meryl populates the gallery with real photos via Sanity Studio
+- [x] Meryl populates the gallery with real photos via Sanity Studio
+      (first 12 photos published 2026-12-02)
 - [x] **ECT Act s43 business identification** for the Returns page
       (the section that satisfies ECT Act s43's disclosure
       requirements for online retailers). Meryl confirmed on

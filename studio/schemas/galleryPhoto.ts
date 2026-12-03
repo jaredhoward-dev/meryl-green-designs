@@ -56,11 +56,14 @@ export const galleryPhoto = defineType({
 	preview: {
 		select: {
 			caption: 'caption',
+			alt: 'image.alt',
 			media: 'image'
 		},
-		prepare({ caption, media }) {
+		// Captions are public and usually blank, so fall back to the alt text
+		// to tell photos apart in the Studio list.
+		prepare({ caption, alt, media }) {
 			return {
-				title: caption || 'Gallery photo',
+				title: caption || alt || 'Gallery photo',
 				media
 			};
 		}

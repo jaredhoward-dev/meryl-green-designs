@@ -4,7 +4,7 @@ This document describes what the site currently does.
 
 The code and UI are complete for v1. Remaining pre-launch items are content
 (real contact details on the contact page — email, phone, studio
-location; Meryl's own products and gallery photos in Sanity Studio) and
+location; Meryl's own products in Sanity Studio) and
 Meryl's reusable banking-details reply block (a saved email snippet, not
 anything in the repo) — see [`roadmap.md`](./roadmap.md).
 
@@ -627,7 +627,8 @@ Page copy and the closing CTA reflect that — visitors are guided to
   [`orders-pii-split.md`](./orders-pii-split.md).
 - **Gallery photo schema** with fields: image (with alt text and hotspot
   cropping), caption, visible toggle, and display order. Meryl uploads
-  photos here to populate the `/gallery` page.
+  photos here to populate the `/gallery` page. The Studio list names each
+  photo by its caption, else its alt text.
 - **Testimonial schema** with fields: quote, author, optional location,
   visible toggle, and display order. The home page only shows
   testimonials if at least one is published — the section silently
