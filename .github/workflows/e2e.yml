@@ -6,9 +6,12 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# One queue for every E2E run: each run's global setup wipes and reseeds the
+# shared test-e2e Sanity dataset, so two runs at once break each other.
+# No cancel-in-progress, so a running main build is never cancelled.
 concurrency:
-  group: e2e-${{ github.ref }}
-  cancel-in-progress: true
+  group: e2e
+  cancel-in-progress: false
 
 permissions:
   contents: read
