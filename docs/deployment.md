@@ -829,6 +829,13 @@ can't accidentally point at real resources. Used by `.github/workflows/e2e.yml`
 on every PR and every push to `main`. Set under **Repository → Settings →
 Environments → New environment → `e2e`**.
 
+All E2E runs share one concurrency group (`e2e`, no cancel-in-progress),
+because each run wipes and reseeds the shared `test-e2e` Sanity dataset
+and two runs at once fail each other (seen 2026-12-03: a PR run's reseed
+removed the products under `main`'s run). Runs queue instead. GitHub keeps
+only one pending run per group, so a newer run replaces an older one still
+waiting; re-run that one if it was a `main` build you need.
+
 Dependabot-triggered runs never see these values — GitHub withholds
 Actions and environment secrets from them — so `e2e.yml` skips the
 Playwright job when `github.actor` is `dependabot[bot]`. Don't "fix"
