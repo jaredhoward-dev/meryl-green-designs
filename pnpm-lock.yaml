@@ -34,12 +34,12 @@ importers:
         specifier: ^18.0.10
         version: 18.0.10
       hono:
-        specifier: 4.13.20
-        version: 4.13.20
+        specifier: 4.13.23
+        version: 4.13.23
     devDependencies:
       '@hono/node-server':
         specifier: 2.1.11
-        version: 2.1.11(hono@4.13.20)
+        version: 2.1.11(hono@4.13.23)
       '@types/aws-lambda':
         specifier: 8.10.164
         version: 8.10.164
@@ -3662,8 +3662,8 @@ packages:
   hls.js@1.7.3:
     resolution: {integrity: sha512-MsPlx6yVW4Qv4C7mEVou4/gk/5cN2dVxOTnrNjPSmyH2f0Ln+/UkG10Ax1PE6OvrmTVPKgQYozTtBaPOuCzq7A==}
 
-  hono@4.13.20:
-    resolution: {integrity: sha512-xo6gecEJQ+CjTtOUUbcLHE8CdRKMeF4qITe+DT+OhFnSUmZR/ZBa9XavAfiGh4HlukmlaHFdaK4dz5tkTYFNmA==}
+  hono@4.13.23:
+    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
     engines: {node: '>=16.9.0'}
 
   hotscript@1.0.13:
@@ -6680,9 +6680,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@hono/node-server@2.1.11(hono@4.13.20)':
+  '@hono/node-server@2.1.11(hono@4.13.23)':
     dependencies:
-      hono: 4.13.20
+      hono: 4.13.23
 
   '@inquirer/ansi@1.0.2': {}
 
@@ -9485,7 +9485,7 @@ snapshots:
 
   hls.js@1.7.3: {}
 
-  hono@4.13.20: {}
+  hono@4.13.23: {}
 
   hotscript@1.0.13: {}
 
