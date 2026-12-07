@@ -21,8 +21,8 @@
 		"scrub:sanity-pii:dry": "tsx src/scripts/scrub-sanity-pii.ts --dry-run"
 	},
 	"dependencies": {
-		"@aws-sdk/client-dynamodb": "^3.1175.0",
-		"@aws-sdk/lib-dynamodb": "^3.1175.0",
+		"@aws-sdk/client-dynamodb": "^3.1180.0",
+		"@aws-sdk/lib-dynamodb": "^3.1180.0",
 		"@sanity/client": "^8.17.0",
 		"dotenv": "^18.0.10",
 		"hono": "4.13.23"
@@ -30,11 +30,11 @@
 	"devDependencies": {
 		"@hono/node-server": "2.1.11",
 		"@types/aws-lambda": "8.10.164",
-		"@types/node": "26.6.6",
+		"@types/node": "26.6.11",
 		"aws-sdk-client-mock": "^4.1.0",
 		"esbuild": "0.28.2",
 		"tsx": "4.23.15",
 		"typescript": "6.0.3",
-		"vitest": "5.1.1"
+		"vitest": "5.1.2"
 	}
 }
