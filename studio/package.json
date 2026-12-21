@@ -10,7 +10,7 @@
 		"deploy": "sanity deploy"
 	},
 	"dependencies": {
-		"@sanity/ui": "^4.4.14",
+		"@sanity/ui": "^4.4.16",
 		"@sanity/vision": "^6.27.0",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
