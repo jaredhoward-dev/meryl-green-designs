@@ -1,4 +1,4 @@
-import { handle } from 'hono/aws-lambda';
+import { handle } from '@hono/aws-lambda';
 import { createApp } from './app.js';
 
 // Lambda entrypoint. Phase 1: the Lambda serves HTTP requests only —

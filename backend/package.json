@@ -23,6 +23,7 @@
 	"dependencies": {
 		"@aws-sdk/client-dynamodb": "^3.1189.0",
 		"@aws-sdk/lib-dynamodb": "^3.1189.0",
+		"@hono/aws-lambda": "1.0.3",
 		"@sanity/client": "^8.18.0",
 		"dotenv": "^18.0.10",
 		"hono": "4.13.23"
