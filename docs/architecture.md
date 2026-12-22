@@ -90,7 +90,7 @@ meryl-green-designs/
 │       ├── server.ts         Local dev entry (runs on :3001)
 │       ├── load-dev-env.ts   Loads .env.development(.local) for server.ts only (never the Lambda)
 │       ├── runtime-guard.ts  Refuses to start on Lambda with local-dev config
-│       ├── lambda.ts         AWS Lambda entry (wraps app with hono/aws-lambda)
+│       ├── lambda.ts         AWS Lambda entry (wraps app with @hono/aws-lambda)
 │       ├── auto-cancel-lambda.ts  Daily EventBridge-invoked Lambda: cancels stale pending_payment orders
 │       ├── email.ts          Resend API wrapper + HTML escaping
 │       ├── content-local.ts  Local-dev content backend (CONTENT_BACKEND=local) — reads .dev-content/ or dev-content.sample/
@@ -248,7 +248,7 @@ entry points:
 
 - `src/server.ts` uses `@hono/node-server` to run it as a real HTTP server on port
   3001 for local development. `tsx watch` reloads on change.
-- `src/lambda.ts` wraps the same app with `hono/aws-lambda` and exports a
+- `src/lambda.ts` wraps the same app with `@hono/aws-lambda` and exports a
   `handler` function that AWS Lambda invokes for each request.
 
 Handler code, routing, and middleware are identical across both — the only

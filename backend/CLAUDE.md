@@ -4,7 +4,7 @@ Hono app deployed two ways: local Node server for dev, AWS Lambda (fronted by AP
 
 ## Stack
 
-- Hono on Node 22 — same app code runs as `@hono/node-server` locally and `hono/aws-lambda` in prod
+- Hono on Node 22 — same app code runs as `@hono/node-server` locally and `@hono/aws-lambda` in prod
 - TypeScript, esbuild bundle (`dist/lambda.mjs`; config in `scripts/build.mjs`), `tsx watch` for local dev
 - vitest with mocked Sanity + Resend (no network)
 - `@sanity/client` for reads/writes; **Resend via raw `fetch`** — no SDK
@@ -22,7 +22,7 @@ pnpm backend test     # vitest run
 
 - `src/app.ts` — `createApp()` builds the Hono app + middleware + routes. Pure logic.
 - `src/server.ts` — local dev entry. Imports `load-dev-env.ts` first (dotenv: gitignored `.env.development.local`, then the committed `.env.development` — non-sensitive defaults so a fresh clone runs offline; `backend/.env` is no longer read) and runs `@hono/node-server`.
-- `src/lambda.ts` — AWS Lambda entry for the HTTP API. Wraps `createApp()` with `hono/aws-lambda`. **Deliberately does not import `server.ts`** so esbuild tree-shakes `dotenv` out of the Lambda bundle.
+- `src/lambda.ts` — AWS Lambda entry for the HTTP API. Wraps `createApp()` with `@hono/aws-lambda`. **Deliberately does not import `server.ts`** so esbuild tree-shakes `dotenv` out of the Lambda bundle.
 - `src/auto-cancel-lambda.ts` — separate Lambda invoked daily by EventBridge to cancel stale `pending_payment` orders past `AUTO_CANCEL_DAYS`. Bundled to `dist/auto-cancel.mjs`. Shares the orders-store layer with the HTTP app but has no Hono surface.
 
 **The committed `backend/.env.development` is public.** Non-sensitive values only (secret keys stay blank; `env-development.test.ts` enforces it). `runtime-guard.ts` makes `createApp()` throw on Lambda if `CONTENT_BACKEND=local`, `EMAIL_BACKEND=file` or the dev admin token is present.
