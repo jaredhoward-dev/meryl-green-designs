@@ -2,7 +2,7 @@
 // events. Every other route test uses app.request(), which skips the adapter —
 // but both webhook signatures cover the raw body, so the adapter's body
 // decoding (plain or base64) must be byte-exact for payments to be recorded.
-import { createHash, createHmac } from 'node:crypto';
+import { createHmac } from 'node:crypto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../email.js', async () => ({
@@ -21,7 +21,6 @@ vi.mock('../orders-store.js', () => ({
 import { handler } from '../lambda.js';
 import * as ordersStore from '../orders-store.js';
 
-const PASSPHRASE = 'test-passphrase';
 const REF = 'MG-260413-AB12';
 
 async function post(path: string, headers: Record<string, string>, body: string, base64: boolean) {
@@ -51,7 +50,7 @@ describe.each([
 	['base64', true]
 ])('webhooks through the Lambda adapter (%s body)', (_name, base64) => {
 	beforeEach(() => {
-		vi.stubEnv('PAYFAST_PASSPHRASE', PASSPHRASE);
+		vi.stubEnv('PAYFAST_PASSPHRASE', 'test-passphrase');
 		vi.spyOn(console, 'warn').mockImplementation(() => {});
 		vi.mocked(ordersStore.updateOrderStatus).mockReset();
 		vi.mocked(ordersStore.getOrderByRef).mockReset();
@@ -68,7 +67,9 @@ describe.each([
 		const signed =
 			`m_payment_id=${REF}&pf_payment_id=1234567&payment_status=COMPLETE` +
 			'&item_name=Caf%C3%A9+screen+%28large%29%7E&item_description=&amount_gross=450.00&custom_str1=';
-		const signature = createHash('md5').update(`${signed}&passphrase=${PASSPHRASE}`).digest('hex');
+		// Fixed vector, computed outside this codebase with md5sum over
+		// `<signed>&passphrase=test-passphrase` (PayFast's signature scheme).
+		const signature = '28c51e11b8d5aeef45184417de228808';
 		const headers = { 'content-type': 'application/x-www-form-urlencoded' };
 
 		it('records the payment when the raw-body signature matches', async () => {
